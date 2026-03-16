@@ -1,0 +1,1 @@
+requirejs.config({"paths":{"las-update":webjars.path("las-update","bundle")}});

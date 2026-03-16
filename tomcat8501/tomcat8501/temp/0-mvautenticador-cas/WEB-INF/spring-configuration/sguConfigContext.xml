@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+       http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.2.xsd">
+
+    <tx:annotation-driven/>
+
+    <bean id="sha1AuthenticationHandler" class="org.springframework.aop.framework.ProxyFactoryBean">
+
+        <property name="target" ref="sha1AuthenticationHandlerImpl"/>
+
+        <property name="interceptorNames">
+            <list>
+                <value>LicenseAuthenticationHandlerInterceptor</value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="sha1AuthenticationHandlerImpl"
+          class="br.com.mv.sso.authentication.api.handler.SGUAuthenticationHandler">
+        <property name="dataSource" ref="noPoolSGUDataSource"/>
+        <property name="principalNameTransformer">
+            <bean
+                    class="br.com.mv.sso.authentication.api.handler.UpperCaseNameTransformer"/>
+        </property>
+        <property name="passwordEncoderProvider">
+            <bean
+                    class="br.com.mv.sso.authentication.api.encoding.provider.SHA1PasswordEncoderProvider"/>
+        </property>
+        <property name="accountDetailHandler" ref="SGUAccountDetailHandler"/>
+    </bean>
+
+    <bean id="defaultAuthenticationHandler" class="org.springframework.aop.framework.ProxyFactoryBean">
+        <property name="target" ref="defaultAuthenticationHandlerImpl"/>
+
+        <property name="interceptorNames">
+            <list>
+                <value>LicenseAuthenticationHandlerInterceptor</value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="defaultAuthenticationHandlerImpl"
+          class="br.com.mv.sso.authentication.api.legacy.handler.SGUAutenticationHandler">
+        <property name="dataSource" ref="noPoolSGUDataSource"/>
+        <property name="principalNameTransformer">
+            <bean
+                    class="br.com.mv.sso.authentication.api.handler.UpperCaseNameTransformer"/>
+        </property>
+        <property name="accountDetailHandler" ref="SGUAccountDetailHandler"/>
+    </bean>
+
+    <bean id="SGUAccountDetailHandler"
+          class="br.com.mv.sso.authentication.api.handler.SGUAccountDetailHandler">
+        <property name="jdbcTemplate" ref="JdbcTemplate"/>
+    </bean>
+
+    <bean id="SGUUserAccountDao"
+          class="br.com.mv.sso.authentication.api.dao.impl.SGUUserAccountDao">
+        <property name="jdbcTemplate" ref="JdbcTemplate"/>
+    </bean>
+
+    <bean id="SGUConfigurationDao"
+          class="br.com.mv.sso.authentication.api.dao.impl.SGUConfigurationDao">
+        <property name="jdbcTemplate" ref="JdbcTemplate"/>
+    </bean>
+
+    <bean id="signedDocumentDao"
+          class="br.com.mv.sso.authentication.api.domain.sign.SMASignedDocumentDao">
+        <property name="jdbcTemplate" ref="JdbcTemplate"/>
+        <property name="idSignedDocument">
+            <bean
+                    class="org.springframework.jdbc.support.incrementer.OracleSequenceMaxValueIncrementer">
+                <property name="dataSource" ref="SGUDataSource"/>
+                <property name="incrementerName" value="SEQ_DOCUMENTO_DIGITAL"/>
+            </bean>
+        </property>
+        <property name="idSignatureDocument">
+            <bean
+                    class="org.springframework.jdbc.support.incrementer.OracleSequenceMaxValueIncrementer">
+                <property name="dataSource" ref="SGUDataSource"/>
+                <property name="incrementerName" value="SEQ_ASSINATURA_DIGITAL"/>
+            </bean>
+        </property>
+    </bean>
+    <bean id="transactionTemplate"
+          class="org.springframework.transaction.support.TransactionTemplate">
+        <property name="transactionManager" ref="transactionManager"/>
+    </bean>
+    <bean id="transactionManager"
+          class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="SGUDataSource"/>
+    </bean>
+
+    <bean id="imageProductService" class="br.com.mv.sso.authentication.web.ImageProductService">
+        <property name="nameDefaultImage" value="desconhecido.png"/>
+        <property name="productImageProperties" ref="productImageProperties"/>
+    </bean>
+</beans>

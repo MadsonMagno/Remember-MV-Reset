@@ -1,0 +1,61 @@
+{
+  "name": "las-update",
+  "version": "2.4.3",
+  "author": "Gean Carlo Peixoto <gean.peixoto@mv.com.br>",
+  "description": "Local Access Server (LAS)",
+  "main": "index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "start": "gulp test --silent",
+    "test": "gulp test --silent",
+    "test:single-run": "gulp test:single-run --silent",
+    "bundle": "gulp bundle",
+    "publish:prod": "gulp publish"
+  },
+  "publishConfig": {
+    "registry": "http://teseu.mvrec.local:8082/repository/npm-releases/"
+  },
+  "dependencies": {
+    "i18next": "^4.2.0",
+    "inversify": "^2.0.1",
+    "js-cookie": "^2.1.3",
+    "reflect-metadata": "^0.1.8",
+    "semver": "^5.3.0"
+  },
+  "devDependencies": {
+    "@mv/webjars-publisher": "^1.2.1",
+    "@types/i18next": "^2.3.38",
+    "@types/inversify": "^2.0.33",
+    "@types/jasmine": "^2.5.51",
+    "@types/jasmine-ajax": "^3.1.36",
+    "@types/js-cookie": "^2.0.28",
+    "@types/semver": "^5.3.31",
+    "del": "^2.2.2",
+    "gulp": "^4.0.0",
+    "gulp-maven-deploy": "^1.0.1",
+    "gulp-props2json": "^2.0.0",
+    "gulp-rename": "^1.2.2",
+    "gulp-sourcemaps": "^2.2.0",
+    "gulp-typescript": "^3.1.3",
+    "gulp-zip": "^3.2.0",
+    "jasmine-core": "^2.6.2",
+    "karma": "^1.3.0",
+    "karma-chrome-launcher": "^2.0.0",
+    "karma-jasmine": "^1.0.2",
+    "karma-jasmine-ajax": "^0.1.13",
+    "karma-jasmine-diff": "^0.1.1",
+    "karma-mocha-reporter": "^2.2.3",
+    "karma-systemjs": "^0.15.0",
+    "las-update-installer": "^2.2.6",
+    "systemjs": "^0.19.41",
+    "systemjs-builder": "^0.15.34",
+    "through-gulp": "^0.5.0",
+    "tslib": "^1.9.1",
+    "typescript": "^2.3.4"
+  },
+  "jspm": {
+    "registry": "npm",
+    "jspmPackage": false,
+    "format": "amd"
+  }
+}

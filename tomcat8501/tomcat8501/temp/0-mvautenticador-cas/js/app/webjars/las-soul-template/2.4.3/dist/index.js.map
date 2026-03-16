@@ -1,0 +1,1 @@
+{"version":3,"sources":["../src/index.ts"],"names":[],"mappings":";;;;;;IACA,kBAAe,GAAG,CAAC;IACnB,0BAAgC","file":"index.js","sourcesContent":["import * as mod from './soul-template';\nexport default mod;\nexport * from './soul-template';\n"]}

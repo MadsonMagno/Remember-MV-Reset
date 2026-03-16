@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:c="http://www.springframework.org/schema/c" xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:util="http://www.springframework.org/schema/util" xmlns:sec="http://www.springframework.org/schema/security"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+       http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.2.xsd
+       http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security-3.2.xsd
+       http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<tx:annotation-driven />
+
+	<bean id="bioIdAuthenticationHandler"
+		class="br.com.mv.sso.authentication.api.handler.BiodIdAuthenticationHandler">
+		<property name="dataSource" ref="SGUDataSource" />
+		<property name="codsis" value="${bioid.codsis:''}"/>
+		<property name="pin" value="${bioid.pin:''}"/>
+		<property name="urlWSToken" value="${bioid.urlWSToken:''}"/>
+	</bean>
+	
+	<bean id="bioIdAppName" class="java.lang.String">
+		<constructor-arg value="${bioid.appname:''}"/>
+	</bean>
+	<bean id="bioIdUrlClient" class="java.lang.String">
+		<constructor-arg value="${bioid.urlClient:''}"/>
+	</bean>
+</beans>

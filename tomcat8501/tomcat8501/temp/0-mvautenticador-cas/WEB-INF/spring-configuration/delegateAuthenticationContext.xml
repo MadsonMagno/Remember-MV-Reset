@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Licensed to Jasig under one or more contributor license agreements. 
+	See the NOTICE file distributed with this work for additional information 
+	regarding copyright ownership. Jasig licenses this file to you under the 
+	Apache License, Version 2.0 (the "License"); you may not use this file except 
+	in compliance with the License. You may obtain a copy of the License at the 
+	following location: http://www.apache.org/licenses/LICENSE-2.0 Unless required 
+	by applicable law or agreed to in writing, software distributed under the 
+	License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS 
+	OF ANY KIND, either express or implied. See the License for the specific 
+	language governing permissions and limitations under the License. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:c="http://www.springframework.org/schema/c" xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+        http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+	<!-- Delegate Authentication -->
+	<bean id="openam" class="br.com.mv.sso.authentication.pac4j.oauth.client.OpenamClient">
+		<constructor-arg index="0" value="${openam.client.key:}"/>
+		<constructor-arg index="1" value="${openam.client.secret:}"/>
+		<constructor-arg index="2" value="${openam.server.url:}"/>
+		<constructor-arg index="3" value="${openam.proxyAuthorize.url:}"/>
+		<constructor-arg index="4" value="${openam.extraParameterAuthorize:}"/>		
+		<property name="readTimeout" value="20000"/>				
+	</bean>
+    <bean id="google" class="org.pac4j.oauth.client.Google2Client">
+        <property name="key" value="${google.key:}" />
+        <property name="secret" value="${google.secret:}" />
+    </bean>
+	<bean id="onepassmv" class="br.com.mv.sso.authentication.pac4j.oauth.client.OnePassMVClient">
+		<constructor-arg index="0" value="${onepassmv.client.key:}"/>
+		<constructor-arg index="1" value="${onepassmv.client.secret:}"/>
+	    <constructor-arg index="2" value="${onepassmv.server.url:}"/>
+		<property name="readTimeout" value="20000"/>
+	</bean>
+    <bean id="clients" class="org.pac4j.core.client.Clients">
+		<property name="callbackUrl"
+			value="${webapp.context:}/login" />
+		<property name="clients">
+			<bean class="br.com.mv.sso.authentication.pac4j.authentication.AutheticationTypeAllowClientAdapter">				
+				<property name="authenticationTypeMap">
+					<map>
+						<entry key-ref="openam" value="#{authenticationTypeLoginView.isAllow(T(br.com.mv.sso.authentication.api.domain.AuthenticationType).AUTHENTICATION_DELEGATE) and ${openam.enabled:false}}" />
+                        <entry key-ref="google" value="#{authenticationTypeLoginView.isAllow(T(br.com.mv.sso.authentication.api.domain.AuthenticationType).AUTHENTICATION_GOOGLE) and ${google.enabled:false}}" />
+						<entry key-ref="onepassmv" value="#{authenticationTypeLoginView.isAllow(T(br.com.mv.sso.authentication.api.domain.AuthenticationType).AUTHENTICATION_ONEPASS) and ${onepassmv.enabled:false}}" />
+					</map>
+				</property>
+			</bean>			
+		</property>
+	</bean>
+
+	<bean id="delegateAuthenticationHandler"
+		class="br.com.mv.sso.authentication.pac4j.authentication.handler.support.ClientAuthenticationHandler">
+		<constructor-arg index="0" ref="clients" />
+		<constructor-arg index="1" ref="SGUUserAccountDao"/>
+		<property name="typeAccreditation" value="${authentication.type.accreditation:AUTHENTICATION_SGU}" />
+
+	</bean>
+
+	<!-- Delegate Authentication -->
+</beans>

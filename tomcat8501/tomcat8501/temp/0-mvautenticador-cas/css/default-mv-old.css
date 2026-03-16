@@ -1,0 +1,426 @@
+@font-face {
+	font-family: 'Conv_SourceSansPro-Regular';
+	src: url('SourceSansPro-Regular.eot');
+	src: url('SourceSansPro-Regular.woff') format('woff'),
+		url('SourceSansPro-Regular.ttf') format('truetype'),
+		url('SourceSansPro-Regular.svg') format('svg');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'OpenSans';
+	src: url('fonts/OpenSans-Bold.ttf') format('truetype');
+	font-weight: bold;
+	font-style: normal;
+}
+@font-face {
+	font-family: 'OpenSans';
+	src: url('fonts/OpenSans-Regular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+html, body, footer, select, input, h1, h2, p, a, div, span {
+    font-family: OpenSans, Tahoma, Arial, Helvetica, sans-serif;
+}
+
+/*
+footer {
+	position: absolute;
+	left: 0;
+	bottom: 18px;
+	padding-left: 13px;
+	padding-bottom: 8px;
+	color: #7f7f7f;
+}
+*/
+
+footer {
+    position: absolute;
+    bottom: 23px;
+    height: 60px;
+    display: table;
+    width: 100%;
+    text-align: center;
+}
+
+footer div.version {
+    color: #7f7f7f;
+    position: absolute;
+    bottom: 4px;
+    left: 8px;
+}
+
+footer img {
+    width: 126px;
+    height: 40px;
+}
+
+html,body {
+	margin: 0 auto 12px auto;
+}
+
+body {
+	background: #f9f9f9;
+	font-size: 13px !important;
+	overflow: hidden;
+	border-top: 248px solid #4375A3;
+    border-bottom: 23px solid transparent;
+}
+
+a {
+	text-decoration: none;
+}
+
+h2 {
+	font-weight: normal;
+	font-size: 13px;
+	color: #9b9b9b;
+	margin-top: 0;
+}
+
+#principal {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	margin-left: -220px;
+	margin-top: -176px;
+	background-color: white;
+    width: 440px;
+    height: 372px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.16);
+}
+
+.logomvsso {
+    height: 72px;
+    position: relative;
+    display: table;
+    width: 100%;
+}
+
+.logomvsso p {
+    display: table-cell;
+    font-size: 32px;
+    vertical-align: middle;
+    text-align: center;
+    font-weight: bold;
+    font-family: "OpenSans";
+}
+
+.logomvsso p span.mv {
+    color: #57728B;
+}
+
+.logomvsso p span.sso {
+    color: #2D4F6E;
+}
+
+.background_box {
+    height: 220px;
+}
+
+.background_box[itemtype=changePasswordSGU] {
+	height: 260px;
+}
+
+.logosoul {
+	margin: 0 auto;
+	width: 202px;
+}
+
+.content_from {
+	width: 300px;
+	margin: 0 auto;
+	padding-top: 20px;
+}
+
+.content_from[itemtype=changePasswordSGU] {
+	padding-top: 5px;
+}
+
+.input_dimension {
+	height: 20px;
+	width: 304px;
+	margin-bottom: 10px;
+	margin-top: 20px;
+	line-height: 22px;
+}
+
+.input_dimension[itemtype=changePasswordSGU] input {
+	width: 170px;
+}
+
+.select {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+	height: 22px;
+	width: 230px;
+	float: right;
+	position: relative;
+}
+
+select option:hover {
+    box-shadow: 0 0 10px 100px #1882A8 inset;
+}
+
+.label_login {
+	color: #676767;
+	font-size: 11px;
+	float: left;
+	position: relative;
+}
+
+/* highlight errors */
+input.error {
+	background: #FFEFEF;
+	color: #b00;
+	padding: 2px;
+}
+
+.error {
+	background: #ffefef;
+	color: #bb3333;
+	font-size: 11px;
+	text-align: right;
+	float: right;
+	position: relative;
+}
+
+/* mark as required */
+.required {
+	background: #ffd;
+}
+
+input.required {
+	border-width: 1px;
+}
+
+input[type=submit], input[type=button] {
+    border: 0;
+    background-image: none !important;
+    font-weight: bold;
+    height: 32px;
+    width: 100%;
+    margin: 10px auto !important;
+    padding: 0;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: none;
+    border-radius: 2px;
+}
+
+input[type=text],input[type=password] {
+    border: none;
+    border-bottom: 1px solid #acacac;
+    box-shadow: none;
+    border-radius: unset;
+}
+
+input[type=text]:focus,input[type=password]:focus {
+    border: none;
+    border-bottom: 1px solid #29B6FF;
+    box-shadow: none;
+    border-radius: unset;
+    outline: none;
+}
+
+input.btn-submit {
+    background-color: #4375A3 !important;
+    color: white;
+}
+
+input.btn-continue {
+    background-color: #4375A3 !important;
+    color: white;
+}
+
+input.btn-continue-disabled {
+    background-color: #ebebeb !important;
+    color: #b7b7b7;
+}
+
+.errors {
+	background: #fff9b2;
+	background-image: url('../images/alert_warning.png');
+	background-repeat: no-repeat;
+	background-position: left;
+	color: #3d414a;
+	font-size: 11px;
+	clear: both;
+	overflow: hidden;
+	border: solid 1px #f6e200;
+	margin-top: 10px;
+	background_box min-height: 30px;
+	padding-left: 60px;
+	padding-right: 10px;
+	padding-bottom: 7px;
+	padding-top: 7px;
+	width: 280px;
+	display: block;
+}
+
+.errors_footer {
+	width: 390px !important;
+	padding: 10px;
+}
+
+input {
+	-webkit-border-radius: 2px;
+	-moz-border-radius: 2px;
+	border-radius: 2px;
+	border: solid #b2b2b2 1px;
+	background: #FFFFFF !important;
+	box-shadow: 0 1px 3px #d8d8d8 inset;
+	height: 22px;
+	font-size: 15px;
+	color: #222222;
+	width: 230px;
+	float: right;
+}
+
+label {
+	font-size: 1.1em;
+	color: #FFF;
+}
+
+/* Tabs */
+.tabs {
+	width: 100%;
+	display: inline-block;
+}
+
+/* Tab Links */
+
+/* Clearfix */
+.tab-links:after {
+	display: block;
+	clear: both;
+	content: '';
+}
+
+.tab-links {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.tab-links li {
+    display: inline;
+	list-style: none;
+}
+
+.tab-links a {
+	margin-top: 0;
+	padding: 5px 15px;
+	/* para as tabs sem demais ajuste na lagura da div, usar 15px */
+	display: inline-block;
+	-webkit-border-radius: 4pxpx;
+	-moz-border-radius: 4pxpx;
+	border-radius: 4px;
+	font-size: 11px;
+	color: #676767;
+	transition: all linear 0.01s;
+}
+
+.tab-links a:hover {
+	background: #f9f9f9;
+	text-decoration: none;
+}
+
+li.active a,li.active a:hover {
+	background: #ebebeb;
+	border-radius: 4px;
+}
+
+#pesquisa_home {
+	padding: 0;
+}
+
+/* Conteudo das Tabs */
+.tab-content {
+    width: 100%;
+    height: 276px;
+    text-align: center;
+}
+
+.tab {
+	display: none;
+}
+
+.tab.active {
+	display: block;
+}
+
+/* Fim das Tabs */
+#ler_cartao {
+	background: url('../images/refresh_button.png') no-repeat !important;
+	width: 14px;
+	height: 14px;
+	float: right;
+	position: absolute;
+	margin-left: 270px;
+	margin-top: 6px;
+}
+
+.title[itemtype=changePasswordSGU] {
+	background-color: #ececec;
+	text-align: center;
+	color: #676767;
+	height: 22px;
+	line-height: 22px;
+}
+
+#capslock-on {
+	position: relative;
+	float: left;
+	margin-top: 5px !important;
+	height: 34px;
+	width: 202px;
+	text-align: right;
+	font-size: 11px;
+	color: #639ACD;
+}
+
+#loadSmartcard {
+	position: relative;
+	float: left;
+	margin-top: 5px !important;
+	height: 34px;
+	width: 202px;
+	text-align: right;
+	font-size: 11px;
+	color: #639ACD;
+}
+
+
+/*input.btn-openam {
+	-webkit-border-radius: 0px;
+	-moz-border-radius: 0px;
+	border-radius: 0px;
+	border: none;
+	background: #FFFFFF !important;
+	box-shadow: 0 !important;
+	height: 37px;
+	font-size: 11px;
+	font-weight: normal;
+	text-shadow: 0 !important;
+	width: 188px;
+	float: none;
+	background-image: url('../images/bt_openam.png') !important;
+	background-color: #ebebeb;	
+	padding-left: 25px;
+	cursor: pointer;	
+	position: relative;
+	top: 65px;
+	left: 50%;
+	margin-left: -94px;
+}*/
+
+p[itemtype=defaultMessage][itemprop=detail]{
+	padding-left: 15px;
+	height: 100px;
+}

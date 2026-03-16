@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<updateDescriptor baseUrl="">
+  <entry targetMediaFileId="1028" updatableVersionMin="" updatableVersionMax="" fileName="las-update-installer-2.2.6.sh" newVersion="2.2.6" newMediaFileId="1028" fileSize="1570297" bundledJre="" archive="false">
+    <comment language="pt_BR" />
+    <comment language="en" />
+    <comment language="es" />
+  </entry>
+  <entry targetMediaFileId="396" updatableVersionMin="" updatableVersionMax="" fileName="las-update-installer-2.2.6-full.sh" newVersion="2.2.6" newMediaFileId="396" fileSize="1570982" bundledJre="" archive="false">
+    <comment language="pt_BR" />
+    <comment language="en" />
+    <comment language="es" />
+  </entry>
+  <entry targetMediaFileId="26" updatableVersionMin="" updatableVersionMax="" fileName="las-update-installer-2.2.6.exe" newVersion="2.2.6" newMediaFileId="26" fileSize="2949640" bundledJre="" archive="false">
+    <comment language="pt_BR" />
+    <comment language="en" />
+    <comment language="es" />
+  </entry>
+  <entry targetMediaFileId="1015" updatableVersionMin="" updatableVersionMax="" fileName="las-update-installer-2.2.6-full.exe" newVersion="2.2.6" newMediaFileId="1015" fileSize="42914312" bundledJre="windows-x86-1.8.0_152" archive="false">
+    <comment language="pt_BR" />
+    <comment language="en" />
+    <comment language="es" />
+  </entry>
+</updateDescriptor>

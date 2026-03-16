@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+       http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.2.xsd">
+
+    <tx:annotation-driven/>
+
+    <bean id="personidAuthenticationHandler"
+          class="br.com.mv.sso.authentication.api.handler.PersonidIdAuthenticationHandler">
+        <constructor-arg ref="personidService"/>
+        <property name="dataSource" ref="SGUDataSource"/>
+    </bean>
+
+    <bean id="personidService" class="br.com.mv.sso.authentication.personid.service.RestPersonidService">
+        <constructor-arg>
+            <bean class="org.springframework.web.client.RestTemplate">
+                <constructor-arg>
+                    <bean class="org.springframework.http.client.HttpComponentsClientHttpRequestFactory">
+                        <property name="readTimeout" value="5000"/>
+                        <property name="connectTimeout" value="5000"/>
+                    </bean>
+                </constructor-arg>
+            </bean>
+        </constructor-arg>
+        <constructor-arg ref="personidProperties"/>
+    </bean>
+
+    <bean id="personidProperties" class="br.com.mv.sso.authentication.personid.PersonidProperties">
+        <property name="url" value="${personid.url:''}"/>
+        <property name="username" value="${personid.username:''}"/>
+        <property name="password" value="${personid.password:''}"/>
+        <property name="defaultCategoryKey" value="${personid.defaultCategoryKey:''}"/>
+        <property name="defaultCategoryValue" value="${personid.defaultCategoryValue:''}"/>
+        <property name="defaultUsernameKey" value="${personid.defaultUsernameKey:''}"/>
+    </bean>
+</beans>

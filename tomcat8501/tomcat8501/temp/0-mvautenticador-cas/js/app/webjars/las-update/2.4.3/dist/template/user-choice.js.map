@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../src/template/user-choice.ts"],"names":[],"mappings":";;;IAAA,IAAY,UAIX;IAJD,WAAY,UAAU;QACpB,mDAAQ,CAAA;QACR,6CAAK,CAAA;QACL,+CAAM,CAAA;IACR,CAAC,EAJW,UAAU,GAAV,kBAAU,KAAV,kBAAU,QAIrB","file":"user-choice.js","sourcesContent":["export enum UserChoice {\n  DOWNLOAD,\n  RETRY,\n  CANCEL\n}\n"]}

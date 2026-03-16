@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Licensed to Jasig under one or more contributor license agreements. 
+	See the NOTICE file distributed with this work for additional information 
+	regarding copyright ownership. Jasig licenses this file to you under the 
+	Apache License, Version 2.0 (the "License"); you may not use this file except 
+	in compliance with the License. You may obtain a copy of the License at the 
+	following location: http://www.apache.org/licenses/LICENSE-2.0 Unless required 
+	by applicable law or agreed to in writing, software distributed under the 
+	License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS 
+	OF ANY KIND, either express or implied. See the License for the specific 
+	language governing permissions and limitations under the License. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:p="http://www.springframework.org/schema/p" xmlns:c="http://www.springframework.org/schema/c"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+       http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<description>
+		Configuration file for the Inspektr package which handles
+		auditing for Java
+		applications.
+		If enabled this should be modified to
+		log audit and statistics
+		information the same way
+		your local
+		applications do. The default is currently to log to the console
+		which
+		is good
+		for debugging/testing purposes.
+	</description>
+
+	<aop:aspectj-autoproxy />
+
+	<bean id="mvAuditTrailManagementAspect"
+		class="br.com.mv.sso.authentication.api.audit.AuditTrailManagementAspect">
+
+		<constructor-arg name="applicationCode" value="CAS" />
+		<constructor-arg name="auditablePrincipalResolver">
+			<bean
+				class="br.com.mv.sso.authentication.api.audit.spi.TicketOrCredentialPrincipalResolver">
+				<constructor-arg name="converter" ref="jointPointToPrincipalConvert" />
+			</bean>
+		</constructor-arg>
+		<constructor-arg name="auditTrailManagers">
+			<list>
+				<ref bean="jdbcAuditTrailManager" />
+			</list>
+		</constructor-arg>
+		<constructor-arg name="auditActionResolverMap">
+			<util:map>
+				<entry key="CREATE_TICKET_GRANTING_TICKET_RESOLVER">
+					<ref local="tgtAuditActionResolver" />
+				</entry>
+				<entry key="DESTROY_TICKET_GRANTING_TICKET_RESOLVER">
+					<ref local="typeAthenticationAuditActionResolver" />
+				</entry>
+				<entry key="VALIDATE_SERVICE_TICKET_RESOLVER">
+					<ref local="serviceTicketAuditActionResolver" />
+				</entry>
+			</util:map>
+		</constructor-arg>
+		<constructor-arg name="auditResourceResolverMap">
+			<util:map id="auditActionResolverMap">
+				<entry key="CREATE_TICKET_GRANTING_TICKET_RESOURCE_RESOLVER">
+					<ref local="returnValueResourceResolver" />
+				</entry>
+				<entry key="DESTROY_TICKET_GRANTING_TICKET_RESOURCE_RESOLVER">
+					<ref local="ticketResourceResolver" />
+				</entry>
+				<entry key="VALIDATE_SERVICE_TICKET_RESOURCE_RESOLVER">
+					<ref local="serviceTicketResourceResolver" />
+				</entry>
+			</util:map>
+		</constructor-arg>
+		<constructor-arg name="auditAttributesResolversMap">
+			<util:map>
+				<entry key="VALIDATE_SERVICE_TICKET_RESOLVER">
+					<ref local="attributesPrincialResolver" />
+				</entry>
+				<entry key="CREATE_TICKET_GRANTING_TICKET_RESOLVER">
+					<ref local="attributesPrincialResolver" />
+				</entry>
+			</util:map>
+		</constructor-arg>
+		<constructor-arg name="auditActionBeforeProceed">
+			<list>
+				<value>TICKET_GRANTING_TICKET_DESTROYED</value>
+			</list>
+		</constructor-arg>
+	</bean>
+
+	<bean id="attributesPrincialResolver"
+		class=" br.com.mv.sso.authentication.api.audit.spi.AttributtesPrincialResolver">
+		<property name="converter" ref="jointPointToPrincipalConvert" />
+	</bean>
+
+	<bean id="jointPointToPrincipalConvert"
+		class="br.com.mv.sso.authentication.api.audit.support.JointPointToPrincipalConvert">
+		<property name="principalResolver" ref="usernamePasswordTypePrincipalResolver" />
+		<property name="ticketRegistry" ref="ticketRegistry" />
+	</bean>
+
+	<bean id="serviceTicketResourceResolver"
+		class="br.com.mv.sso.authentication.api.audit.support.ServiceTicketResourceResolver">
+		<property name="defaultAuditModule" value="MODULE_ACCESS" />
+	</bean>
+
+	<bean id="serviceTicketAuditActionResolver"
+		class="br.com.mv.sso.authentication.api.audit.support.TypeAthenticationAuditActionResolver">
+		<property name="converter" ref="jointPointToPrincipalConvert" />
+		<property name="defaultAuditAction" value="MODULE_ACCESS" />
+	</bean>
+
+	<bean id="typeAthenticationAuditActionResolver"
+		class="br.com.mv.sso.authentication.api.audit.support.TypeAthenticationAuditActionResolver">
+		<property name="converter" ref="jointPointToPrincipalConvert" />
+		<property name="typeAthenticationToAuditString">
+			<util:map>
+				<entry key="AUTHENTICATION_SMARTCARD" value="LOGOUT_SMARTCARD" />
+				<entry key="AUTHENTICATION_SGU" value="LOGOUT_SGU" />
+			</util:map>
+		</property>
+	</bean>
+
+
+	<bean id="tgtAuditActionResolver"
+		class="br.com.mv.sso.authentication.api.audit.support.AuthenticationAuditActionResolver">
+		<property name="converter" ref="jointPointToPrincipalConvert" />
+	</bean>
+
+
+	<bean id="ticketValidationActionResolver"
+		class="com.github.inspektr.audit.spi.support.DefaultAuditActionResolver"
+		c:successSuffix="D" c:failureSuffix="_FAILED" />
+
+	<bean id="jdbcAuditTrailManager"
+		class="br.com.mv.sso.authentication.api.audit.support.JdbcAuditTrailManager"
+		destroy-method="destroy">
+		<constructor-arg ref="transactionTemplate" />
+		<property name="jdbcTemplate" ref="JdbcTemplate"></property>
+		<property name="auditTypeAdapter">
+			<props>
+				<prop key="AUTHENTICATION_SGU_SUCCESS">AUT</prop>
+				<prop key="AUTHENTICATION_SGU_FAILED">AUT</prop>
+				<prop key="AUTHENTICATION_SMARTCARD_SUCCESS">AUT</prop>
+				<prop key="AUTHENTICATION_SMARTCARD_FAILED">AUT</prop>
+				<prop key="LOGOUT_SGU_SUCCESS">AUT</prop>
+				<prop key="LOGOUT_SGU_FAILED">AUT</prop>
+				<prop key="LOGOUT_SMARTCARD_SUCCESS">AUT</prop>
+				<prop key="LOGOUT_SMARTCARD_FAILED">AUT</prop>
+				<prop key="MODULE_ACCESS_SUCCESS">ACE</prop>
+				<prop key="MODULE_ACCESS_FAILED">ACE</prop>
+				<prop key="THROTTLED_LOGIN_ATTEMPT">AUT</prop>
+				<prop key="USER_ACCOUNT_BLOCKED">AUT</prop>
+			</props>
+		</property>
+	</bean>
+</beans>

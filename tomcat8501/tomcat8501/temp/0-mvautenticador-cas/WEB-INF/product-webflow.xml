@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Licensed to Jasig under one or more contributor license agreements. 
+	See the NOTICE file distributed with this work for additional information 
+	regarding copyright ownership. Jasig licenses this file to you under the 
+	Apache License, Version 2.0 (the "License"); you may not use this file except 
+	in compliance with the License. You may obtain a copy of the License at the 
+	following location: http://www.apache.org/licenses/LICENSE-2.0 Unless required 
+	by applicable law or agreed to in writing, software distributed under the 
+	License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS 
+	OF ANY KIND, either express or implied. See the License for the specific 
+	language governing permissions and limitations under the License. -->
+<flow xmlns="http://www.springframework.org/schema/webflow"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/webflow
+                          http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
+
+	
+	<action-state id="initialGenericSuccessAction">
+		<evaluate expression="initialGenericSuccessAction" />
+		<transition on="sucess" to="existTicket"/>
+	</action-state>
+	
+	<decision-state id="existTicket">
+		<if test="flowScope.username != null" then="checkRedirectToPrincipal"  else="redictToLogin"/>
+	</decision-state>
+
+	<decision-state id="checkRedirectToPrincipal">		
+		<if test="flowScope.redirectProductPrincipal and flowScope.userAccountDetails.defaultAccountProduct() != null" then="redirectToPrincipal"  else="viewGenericLoginSuccess"/>
+	</decision-state>
+	
+	<decision-state id="checkOnlyProduct">		
+		<if test="flowScope.userAccountDetails.getAccountProducts().size() == 1"  then="redirectToOnlyProduct"  else="viewGenericLoginSuccess"/>
+	</decision-state>
+	
+	<end-state id="viewGenericLoginSuccess" view="casLoginGenericSuccessView"/>
+	
+	<end-state id="redirectToOnlyProduct" view="externalRedirect:#{flowScope.userAccountDetails.getAccountProducts().get(0).getUrL()}"/>
+	
+	<end-state id="redirectToPrincipal" view="externalRedirect:#{flowScope.userAccountDetails.defaultAccountProduct().getUrL()}"/>
+	
+	<end-state id="redictToLogin" view="externalRedirect:/login"/>
+
+
+	<global-transitions>
+		<!-- CAS-1023 This one is simple - redirects to a login page (same as renew) 
+			when 'ssoEnabled' flag is unchecked instead of showing an intermediate unauthorized 
+			view with a link to login page -->
+		<transition to="viewLoginForm"
+			on-exception="org.jasig.cas.services.UnauthorizedSsoServiceException" />
+		<transition to="viewServiceErrorView"
+			on-exception="org.springframework.webflow.execution.repository.NoSuchFlowExecutionException" />
+		<transition to="viewServiceErrorView"
+			on-exception="org.jasig.cas.services.UnauthorizedServiceException" />
+	</global-transitions>
+</flow>

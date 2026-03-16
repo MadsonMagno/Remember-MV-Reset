@@ -1,0 +1,6 @@
+# List of generated media files. The columns are tab-separated:
+# id | media file type | display name | media file path
+1028	unix	Unix-module	/home/helmutmigge/projects/workspace/las/las-update-installer/build/install4j/las-update-installer-2.2.6.sh
+396	unix	Unix installer	/home/helmutmigge/projects/workspace/las/las-update-installer/build/install4j/las-update-installer-2.2.6-full.sh
+26	windows	Windows-module	/home/helmutmigge/projects/workspace/las/las-update-installer/build/install4j/las-update-installer-2.2.6.exe
+1015	windows	Windows-installer	/home/helmutmigge/projects/workspace/las/las-update-installer/build/install4j/las-update-installer-2.2.6-full.exe

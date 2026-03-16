@@ -1,0 +1,15 @@
+<ehcache name="ehCacheTicketRegistryCache"
+    updateCheck="false"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://ehcache.org/ehcache.xsd">
+
+  <diskStore path="java.io.tmpdir/cas"/>
+
+  <cacheManagerPeerProviderFactory
+        class="net.sf.ehcache.distribution.RMICacheManagerPeerProviderFactory"
+        properties="peerDiscovery=automatic, multicastGroupAddress=230.0.0.1, multicastGroupPort=4548, timeToLive=1"
+        propertySeparator="," />
+
+  <cacheManagerPeerListenerFactory
+      class="net.sf.ehcache.distribution.RMICacheManagerPeerListenerFactory" />
+</ehcache>

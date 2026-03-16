@@ -1,0 +1,41 @@
+{
+  "_from": "las-update-installer@^2.2.6",
+  "_id": "las-update-installer@2.2.6",
+  "_inBundle": false,
+  "_integrity": "sha512-Fs5ZbrxFpBXHstyb+FP4cqov3zjK401eXgHCKKqH2XegphNq8xYlfLc0noJVuhHx0BBrED1EoitrOIwduGxTYw==",
+  "_location": "/las-update-installer",
+  "_phantomChildren": {},
+  "_requested": {
+    "type": "range",
+    "registry": true,
+    "raw": "las-update-installer@^2.2.6",
+    "name": "las-update-installer",
+    "escapedName": "las-update-installer",
+    "rawSpec": "^2.2.6",
+    "saveSpec": null,
+    "fetchSpec": "^2.2.6"
+  },
+  "_requiredBy": [
+    "#DEV:/",
+    "#USER"
+  ],
+  "_resolved": "http://teseu.mvrec.local:8082/repository/npm-all/las-update-installer/-/las-update-installer-2.2.6.tgz",
+  "_shasum": "e761fbc75a14ee4ed2353996bc7a055c5de403ea",
+  "_spec": "las-update-installer@^2.2.6",
+  "_where": "/builds/foundation-components/las-update",
+  "author": {
+    "name": "helmut Migge"
+  },
+  "bundleDependencies": false,
+  "deprecated": false,
+  "description": "",
+  "name": "las-update-installer",
+  "publishConfig": {
+    "registry": "http://nexus.mv.com.br/repository/npm-releases/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git.mv.com.br/foundation-components/mv-update.git"
+  },
+  "version": "2.2.6"
+}

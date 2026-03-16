@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Licensed to Jasig under one or more contributor license agreements.
+	See the NOTICE file distributed with this work for additional information
+	regarding copyright ownership. Jasig licenses this file to you under the
+	Apache License, Version 2.0 (the "License"); you may not use this file except
+	in compliance with the License. You may obtain a copy of the License at the
+	following location: http://www.apache.org/licenses/LICENSE-2.0 Unless required
+	by applicable law or agreed to in writing, software distributed under the
+	License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS
+	OF ANY KIND, either express or implied. See the License for the specific
+	language governing permissions and limitations under the License. -->
+<flow xmlns="http://www.springframework.org/schema/webflow"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.springframework.org/schema/webflow
+                          http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
+
+    <var name="forgotPassword" class="br.com.mv.sso.authentication.api.domain.ForgotPasswordBean" />
+
+    <var name="newPassword" class="br.com.mv.sso.authentication.api.domain.NewPasswordBean" />
+
+    <action-state id="checkRequestState">
+        <evaluate expression="forgotPasswordAction.checkRequestType" />
+        <transition on="initialRequest" to="viewForgotPassword" />
+        <transition on="tokenPresent" to="validateToken" />
+        <transition on="disabled" to="redirectToLogin" />
+    </action-state>
+
+    <end-state id="redirectToLogin" view="externalRedirect:/login"/>
+
+    <action-state id="validateToken">
+        <evaluate expression="forgotPasswordAction.validateToken" />
+        <!--Implement new password form here-->
+        <transition on="success" to="viewForgotPasswordNewPassword" />
+        <transition on="error" to="viewForgotPasswordError" />
+    </action-state>
+
+    <view-state id="viewForgotPassword" view="casForgotPasswordView" model="forgotPassword">
+        <binder>
+            <binding property="username"/>
+            <binding property="email"/>
+        </binder>
+        <on-entry>
+            <set name="viewScope.state" value="'form'" />
+            <set name="viewScope.commandName" value="'forgotPassword'"/>
+        </on-entry>
+        <transition on="submit" validate="true" bind="true" to="validateUserData"/>
+    </view-state>
+
+    <action-state id="validateUserData">
+        <evaluate expression="forgotPasswordAction.validateUserData" />
+        <transition on="success" to="sendEmail" />
+        <transition on="error" to="viewForgotPasswordError" />
+    </action-state>
+
+    <action-state id="sendEmail">
+        <evaluate expression="forgotPasswordAction.sendEmail" />
+        <transition on="success" to="viewForgotPasswordSuccess" />
+        <transition on="error" to="viewForgotPasswordError" />
+    </action-state>
+
+    <view-state id="viewForgotPasswordNewPassword" view="casForgotPasswordView">
+        <on-entry>
+            <set name="viewScope.state" value="'new'" />
+            <set name="viewScope.commandName" value="'newPassword'"/>
+        </on-entry>
+        <transition on="submit" validate="true" bind="true" to="validateNewPassword"/>
+    </view-state>
+
+    <action-state id="validateNewPassword">
+        <evaluate expression="forgotPasswordAction.validateNewPassword" />
+        <transition on="success" to="viewForgotPasswordSuccess" />
+        <transition on="error" to="viewForgotNewPasswordError" />
+    </action-state>
+
+    <view-state id="viewForgotPasswordSuccess" view="casForgotPasswordView">
+        <on-entry>
+            <set name="viewScope.state" value="'success'" />
+            <set name="viewScope.detail" value="currentEvent.attributes.detail"/>
+        </on-entry>
+    </view-state>
+
+    <view-state id="viewForgotNewPasswordError" view="casForgotPasswordView">
+        <on-entry>
+            <set name="viewScope.state" value="'invalid'" />
+            <set name="viewScope.detail" value="currentEvent.attributes.detail"/>
+        </on-entry>
+    </view-state>
+
+    <view-state id="viewForgotPasswordError" view="casForgotPasswordView">
+        <on-entry>
+            <set name="viewScope.state" value="'error'" />
+            <set name="viewScope.detail" value="currentEvent.attributes.detail"/>
+        </on-entry>
+    </view-state>
+
+</flow>

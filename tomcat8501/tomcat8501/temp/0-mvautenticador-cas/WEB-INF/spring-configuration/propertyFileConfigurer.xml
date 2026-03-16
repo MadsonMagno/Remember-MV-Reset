@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+       http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<bean id="environmentVariablesConfiguration"
+		class="org.jasypt.encryption.pbe.config.EnvironmentStringPBEConfig">
+		<property name="providerClassName"
+			value="org.bouncycastle.jce.provider.BouncyCastleProvider" />
+		<property name="algorithm" value="PBEWITHSHA256AND128BITAES-CBC-BC" />
+		<property name="passwordEnvName" value="SOULMV_ENCRYPTION_PASSWORD" />
+	</bean>
+
+	<bean id="configurationEncryptor" class="org.jasypt.encryption.pbe.StandardPBEStringEncryptor">
+		<property name="config" ref="environmentVariablesConfiguration" />
+	</bean>
+	
+	<bean id="placeholder"
+		class="org.jasypt.spring31.properties.EncryptablePropertyPlaceholderConfigurer">
+		<constructor-arg ref="configurationEncryptor" />
+		<property name="locations">
+			<list>
+				<value>classpath:db.properties</value>
+				<value>classpath:redis.properties</value>
+				<value>classpath:dbConnectionPool.properties</value>
+				<value>classpath:cas.properties</value>				
+				<value>classpath:authentication.properties</value>
+				<value>classpath:authenticationSgu.properties</value>
+				<value>classpath:authenticationSmartcard.properties</value>
+				<value>classpath:authenticationLdap.properties</value>
+				<value>classpath:authenticationDelegate.properties</value>
+				<value>classpath:authenticationBioid.properties</value>
+				<value>classpath:authenticationPersonid.properties</value>
+			</list>
+		</property>
+	</bean>
+	
+	<util:properties id="versionProperties" location="classpath:system.properties" />
+	
+	<util:properties id="proxyConfigProperties" location="classpath:proxyConfig.properties" />
+	<util:properties id="trustStoreConfigProperties" location="classpath:trustStoreConfig.properties" />
+	
+	<util:properties id="productImageProperties" location="classpath:productImage.properties" />
+
+<!-- 
+	<bean id="defaultAuthenticationType" class="java.lang.String">
+		<constructor-arg value="${authentication.type.default}" />
+	</bean>
+ -->
+
+
+
+</beans>

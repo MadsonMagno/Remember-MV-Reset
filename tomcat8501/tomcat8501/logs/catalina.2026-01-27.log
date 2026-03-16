@@ -1,0 +1,412 @@
+27-Jan-2026 00:01:10.231 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 00:01:10.796 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 00:01:10.809 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 00:01:10.815 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 00:01:11.191 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.5
+27-Jan-2026 00:01:11.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Aug 31 2016 19:51:16 UTC
+27-Jan-2026 00:01:11.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.5.0
+27-Jan-2026 00:01:11.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+27-Jan-2026 00:01:11.194 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            3.10.0-1160.119.1.el7.x86_64
+27-Jan-2026 00:01:11.194 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+27-Jan-2026 00:01:11.194 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /MV/linux/jdk1.8.0_112/jre
+27-Jan-2026 00:01:11.194 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_112-b15
+27-Jan-2026 00:01:11.194 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+27-Jan-2026 00:01:11.195 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /MV/servers/soulmv_sml/tomcat8501
+27-Jan-2026 00:01:11.195 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /MV/linux/apache-tomcat-8.5.5
+27-Jan-2026 00:01:11.232 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/MV/servers/soulmv_sml/tomcat8501/conf/logging.properties
+27-Jan-2026 00:01:11.232 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+27-Jan-2026 00:01:11.232 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=Cp1252
+27-Jan-2026 00:01:11.232 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Duser.language=pt
+27-Jan-2026 00:01:11.232 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Duser.country=BR
+27-Jan-2026 00:01:11.232 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Duser.region=BR
+27-Jan-2026 00:01:11.232 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -XX:PermSize=512m
+27-Jan-2026 00:01:11.232 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -XX:MaxPermSize=512m
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Xms1g
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Xmx1g
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote.local.only=false
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote.authenticate=false
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote.ssl=false
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote.port=3501
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.rmi.server.hostname=sml01html5.hospitaldaher.com.br
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:/MV/apm/glowroot/8501/glowroot.jar
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/MV/servers/soulmv_sml/tomcat8501
+27-Jan-2026 00:01:11.233 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/MV/linux/apache-tomcat-8.5.5
+27-Jan-2026 00:01:11.234 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/MV/servers/soulmv_sml/tomcat8501/temp
+27-Jan-2026 00:01:11.234 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 00:01:12.339 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 00:01:12.374 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8501"]
+27-Jan-2026 00:01:12.662 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+27-Jan-2026 00:01:12.785 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 00:01:12.785 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-9501"]
+27-Jan-2026 00:01:12.786 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+27-Jan-2026 00:01:12.838 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 4041 ms
+27-Jan-2026 00:01:13.036 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+27-Jan-2026 00:01:13.036 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.5
+27-Jan-2026 00:01:13.307 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying configuration descriptor /MV/servers/soulmv_sml/tomcat8501/conf/Catalina/localhost/mvautenticador-cas.xml
+27-Jan-2026 00:01:32.937 SEVERE [localhost-startStop-1] org.apache.catalina.startup.ContextConfig.processAnnotationsJar Unable to process Jar entry [META-INF/versions/9/module-info.class] from Jar [file:/MV/servers/soulmv_sml/tomcat8501/temp/0-mvautenticador-cas/WEB-INF/lib/byte-buddy-1.10.22.jar] for annotations
+ org.apache.tomcat.util.bcel.classfile.ClassFormatException: Invalid byte tag in constant pool: 19
+	at org.apache.tomcat.util.bcel.classfile.Constant.readConstant(Constant.java:97)
+	at org.apache.tomcat.util.bcel.classfile.ConstantPool.<init>(ConstantPool.java:54)
+	at org.apache.tomcat.util.bcel.classfile.ClassParser.readConstantPool(ClassParser.java:174)
+	at org.apache.tomcat.util.bcel.classfile.ClassParser.parse(ClassParser.java:83)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsStream(ContextConfig.java:2053)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsJar(ContextConfig.java:2000)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsUrl(ContextConfig.java:1970)
+	at org.apache.catalina.startup.ContextConfig.processAnnotations(ContextConfig.java:1923)
+	at org.apache.catalina.startup.ContextConfig.webConfig(ContextConfig.java:1163)
+	at org.apache.catalina.startup.ContextConfig.configureStart(ContextConfig.java:775)
+	at org.apache.catalina.startup.ContextConfig.lifecycleEvent(ContextConfig.java:299)
+	at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:94)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5087)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:150)
+	at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:724)
+	at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:700)
+	at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:734)
+	at org.apache.catalina.startup.HostConfig.deployDescriptor(HostConfig.java:596)
+	at org.apache.catalina.startup.HostConfig$DeployDescriptor.run(HostConfig.java:1805)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at java.lang.Thread.run(Thread.java:745)
+
+27-Jan-2026 00:01:34.793 SEVERE [localhost-startStop-1] org.apache.catalina.startup.ContextConfig.processAnnotationsJar Unable to process Jar entry [module-info.class] from Jar [file:/MV/servers/soulmv_sml/tomcat8501/temp/0-mvautenticador-cas/WEB-INF/lib/gson-2.8.9.jar] for annotations
+ org.apache.tomcat.util.bcel.classfile.ClassFormatException: Invalid byte tag in constant pool: 19
+	at org.apache.tomcat.util.bcel.classfile.Constant.readConstant(Constant.java:97)
+	at org.apache.tomcat.util.bcel.classfile.ConstantPool.<init>(ConstantPool.java:54)
+	at org.apache.tomcat.util.bcel.classfile.ClassParser.readConstantPool(ClassParser.java:174)
+	at org.apache.tomcat.util.bcel.classfile.ClassParser.parse(ClassParser.java:83)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsStream(ContextConfig.java:2053)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsJar(ContextConfig.java:2000)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsUrl(ContextConfig.java:1970)
+	at org.apache.catalina.startup.ContextConfig.processAnnotations(ContextConfig.java:1923)
+	at org.apache.catalina.startup.ContextConfig.webConfig(ContextConfig.java:1163)
+	at org.apache.catalina.startup.ContextConfig.configureStart(ContextConfig.java:775)
+	at org.apache.catalina.startup.ContextConfig.lifecycleEvent(ContextConfig.java:299)
+	at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:94)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5087)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:150)
+	at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:724)
+	at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:700)
+	at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:734)
+	at org.apache.catalina.startup.HostConfig.deployDescriptor(HostConfig.java:596)
+	at org.apache.catalina.startup.HostConfig$DeployDescriptor.run(HostConfig.java:1805)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at java.lang.Thread.run(Thread.java:745)
+
+27-Jan-2026 00:01:47.697 INFO [localhost-startStop-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+27-Jan-2026 00:02:49.301 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of configuration descriptor /MV/servers/soulmv_sml/tomcat8501/conf/Catalina/localhost/mvautenticador-cas.xml has finished in 95,993 ms
+27-Jan-2026 00:02:49.310 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/ROOT
+27-Jan-2026 00:02:52.218 INFO [localhost-startStop-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+27-Jan-2026 00:02:52.270 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/ROOT has finished in 2,960 ms
+27-Jan-2026 00:02:52.270 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/manager
+27-Jan-2026 00:02:54.928 INFO [localhost-startStop-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+27-Jan-2026 00:02:54.967 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/manager has finished in 2,697 ms
+27-Jan-2026 00:02:54.967 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/host-manager
+27-Jan-2026 00:02:57.491 INFO [localhost-startStop-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+27-Jan-2026 00:02:57.521 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/host-manager has finished in 2,554 ms
+27-Jan-2026 00:02:57.609 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [http-nio-8501]
+27-Jan-2026 00:02:57.692 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [ajp-nio-9501]
+27-Jan-2026 00:02:57.825 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 104986 ms
+27-Jan-2026 00:04:00.754 SEVERE [ajp-nio-9501-exec-2] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 00:04:00.754 SEVERE [ajp-nio-9501-exec-1] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 09:12:46.362 SEVERE [ajp-nio-9501-exec-4] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:01:28.523 SEVERE [ajp-nio-9501-exec-6] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:05:11.397 INFO [Thread-21] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8501"]
+27-Jan-2026 10:05:11.465 INFO [Thread-21] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["ajp-nio-9501"]
+27-Jan-2026 10:05:11.523 INFO [Thread-21] org.apache.catalina.core.StandardService.stopInternal Stopping service Catalina
+27-Jan-2026 10:05:11.766 INFO [localhost-startStop-2] org.apache.catalina.core.StandardWrapper.unload Waiting for 1 instance(s) to be deallocated for Servlet [cas]
+27-Jan-2026 10:05:12.774 INFO [localhost-startStop-2] org.apache.catalina.core.StandardWrapper.unload Waiting for 1 instance(s) to be deallocated for Servlet [cas]
+27-Jan-2026 10:05:13.775 INFO [localhost-startStop-2] org.apache.catalina.core.StandardWrapper.unload Waiting for 1 instance(s) to be deallocated for Servlet [cas]
+27-Jan-2026 10:05:13.962 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesJdbc The web application [mvautenticador-cas] registered the JDBC driver [oracle.jdbc.OracleDriver] but failed to unregister it when the web application was stopped. To prevent a memory leak, the JDBC Driver has been forcibly unregistered.
+27-Jan-2026 10:05:13.963 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [Thread-15] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:215)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2078)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1093)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1067)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1127)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+ java.lang.Thread.run(Thread.java:745)
+27-Jan-2026 10:05:13.963 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.964 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.965 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.965 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.966 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-5] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.966 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-6] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.967 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-7] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.967 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-8] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.968 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-9] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.968 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [scheduler_Worker-10] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:519)
+27-Jan-2026 10:05:13.969 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [Thread-20] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:215)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2078)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1093)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1067)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1127)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+ java.lang.Thread.run(Thread.java:745)
+27-Jan-2026 10:05:13.970 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] is still processing a request that has yet to finish. This is very likely to create a memory leak. You can control the time allowed for requests to finish by using the unloadDelay attribute of the standard Context implementation. Stack trace of request processing thread:
+ com.mv.license_server_client.license_server_client_pluginJNI.__getLicenseUserV2(Native Method)
+ com.mv.license_server_client.license_server_client_plugin.__getLicenseUserV2(license_server_client_plugin.java:85)
+ com.mv.license_server_client.token_t.getLicenseUserV2(token_t.java:106)
+ br.com.mv.sso.authentication.pac4j.web.flow.ProductLicenseAction.gerarToken(ProductLicenseAction.java:137)
+ br.com.mv.sso.authentication.web.flow.AuthenticationViaFormAction.submit(AuthenticationViaFormAction.java:195)
+ sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+ sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+ sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+ java.lang.reflect.Method.invoke(Method.java:498)
+ org.springframework.expression.spel.support.ReflectiveMethodExecutor.execute(ReflectiveMethodExecutor.java:69)
+ org.springframework.expression.spel.ast.MethodReference.getValueInternal(MethodReference.java:95)
+ org.springframework.expression.spel.ast.MethodReference.access$100(MethodReference.java:44)
+ org.springframework.expression.spel.ast.MethodReference$MethodValueRef.getValue(MethodReference.java:258)
+ org.springframework.expression.spel.ast.CompoundExpression.getValueInternal(CompoundExpression.java:82)
+ org.springframework.expression.spel.ast.SpelNodeImpl.getTypedValue(SpelNodeImpl.java:102)
+ org.springframework.expression.spel.standard.SpelExpression.getValue(SpelExpression.java:98)
+ org.springframework.binding.expression.spel.SpringELExpression.getValue(SpringELExpression.java:84)
+ org.springframework.webflow.action.EvaluateAction.doExecute(EvaluateAction.java:75)
+ org.springframework.webflow.action.AbstractAction.execute(AbstractAction.java:188)
+ org.springframework.webflow.execution.AnnotatedAction.execute(AnnotatedAction.java:145)
+ org.springframework.webflow.execution.ActionExecutor.execute(ActionExecutor.java:51)
+ org.springframework.webflow.engine.ActionState.doEnter(ActionState.java:101)
+ org.springframework.webflow.engine.State.enter(State.java:194)
+ org.springframework.webflow.engine.Transition.execute(Transition.java:227)
+ org.springframework.webflow.engine.impl.FlowExecutionImpl.execute(FlowExecutionImpl.java:393)
+ org.springframework.webflow.engine.impl.RequestControlContextImpl.execute(RequestControlContextImpl.java:214)
+ org.springframework.webflow.engine.TransitionableState.handleEvent(TransitionableState.java:119)
+ org.springframework.webflow.engine.Flow.handleEvent(Flow.java:555)
+ org.springframework.webflow.engine.impl.FlowExecutionImpl.handleEvent(FlowExecutionImpl.java:388)
+ org.springframework.webflow.engine.impl.RequestControlContextImpl.handleEvent(RequestControlContextImpl.java:210)
+ org.springframework.webflow.engine.ActionState.doEnter(ActionState.java:105)
+ org.springframework.webflow.engine.State.enter(State.java:194)
+ org.springframework.webflow.engine.Transition.execute(Transition.java:227)
+ org.springframework.webflow.engine.impl.FlowExecutionImpl.execute(FlowExecutionImpl.java:393)
+ org.springframework.webflow.engine.impl.RequestControlContextImpl.execute(RequestControlContextImpl.java:214)
+ org.springframework.webflow.engine.TransitionableState.handleEvent(TransitionableState.java:119)
+ org.springframework.webflow.engine.Flow.handleEvent(Flow.java:555)
+ org.springframework.webflow.engine.impl.FlowExecutionImpl.handleEvent(FlowExecutionImpl.java:388)
+ org.springframework.webflow.engine.impl.RequestControlContextImpl.handleEvent(RequestControlContextImpl.java:210)
+ org.springframework.webflow.engine.ViewState.handleEvent(ViewState.java:232)
+ org.springframework.webflow.engine.ViewState.resume(ViewState.java:196)
+ org.springframework.webflow.engine.Flow.resume(Flow.java:545)
+ org.springframework.webflow.engine.impl.FlowExecutionImpl.resume(FlowExecutionImpl.java:258)
+ org.springframework.webflow.executor.FlowExecutorImpl.resumeExecution(FlowExecutorImpl.java:169)
+ org.springframework.webflow.mvc.servlet.FlowHandlerAdapter.handle(FlowHandlerAdapter.java:183)
+ org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:925)
+ org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:856)
+ org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:936)
+ org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:838)
+ javax.servlet.http.HttpServlet.service(HttpServlet.java:648)
+ org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:812)
+ javax.servlet.http.HttpServlet.service(HttpServlet.java:729)
+ org.jasig.cas.web.init.SafeDispatcherServlet.service(SafeDispatcherServlet.java:125)
+ org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:230)
+ org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+ org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+ org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:192)
+ org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+ org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:88)
+ org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+ org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:343)
+ org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:260)
+ org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:192)
+ org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+ com.github.inspektr.common.web.ClientInfoThreadLocalFilter.doFilter(ClientInfoThreadLocalFilter.java:63)
+ org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:192)
+ org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+ br.com.mv.sso.authentication.web.filter.ClientInfoTimeZoneThreadLocalFilter.doFilter(ClientInfoTimeZoneThreadLocalFilter.java:50)
+ org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:192)
+ org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+ org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+ org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:108)
+ org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:472)
+ org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+ org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:79)
+ org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:620)
+ org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+ org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:349)
+ org.apache.coyote.ajp.AjpProcessor.service(AjpProcessor.java:476)
+ org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+ org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:802)
+ org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1410)
+ org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+ org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+ java.lang.Thread.run(Thread.java:745)
+27-Jan-2026 10:05:13.971 WARNING [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [mvautenticador-cas] appears to have started a thread named [pool-13-thread-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:442)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1067)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1127)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+ java.lang.Thread.run(Thread.java:745)
+27-Jan-2026 10:05:13.971 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.971 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.972 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.972 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.972 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.972 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [org.springframework.core.NamedThreadLocal] (value [Request attributes]) and a value of type [org.springframework.web.context.request.ServletRequestAttributes] (value [org.apache.catalina.connector.RequestFacade@716d90bf]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.972 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [org.springframework.core.NamedThreadLocal] (value [Flow ExternalContext]) and a value of type [org.springframework.webflow.mvc.servlet.MvcExternalContext] (value [org.springframework.webflow.mvc.servlet.MvcExternalContext@457a096f]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.975 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [org.springframework.core.NamedThreadLocal] (value [Flow RequestContext]) and a value of type [org.springframework.webflow.engine.impl.RequestControlContextImpl] (value [[RequestControlContextImpl@d4f04a9 externalContext = org.springframework.webflow.mvc.servlet.MvcExternalContext@457a096f, currentEvent = success, requestScope = map[[empty]], attributes = map[[empty]], messageContext = [DefaultMessageContext@7be61fc5 sourceMessages = map[[null] -> list[[empty]]]], flowExecution = [FlowExecutionImpl@21395936 flow = 'login', flowSessions = list[[FlowSessionImpl@19a08e32 flow = 'login', state = 'realSubmit', scope = map['startLas' -> true, 'warnCookieValue' -> false, 'clientCompany' -> br.com.mv.sso.authentication.api.domain.CompanyBean@77a39021, 'userAccountDetails' -> br.com.mv.sso.authentication.api.domain.UserAccountProduct@43d787b6, 'clientAccreditationOnePassMV' -> br.com.mv.sso.authentication.api.domain.AccreditationOnePassMVBean@415e41bf, 'cnpj' -> '00382069000127', 'logoutRequests' -> list[[empty]], 'hostname' -> '', 'credential' -> WELLINGTON.COSTA, 'service' -> http://sml01html5.hospitaldaher.com.br:81/soul-mv/cas, 'ticketGrantingTicketId' -> 'TGT-15-ooqD6MGiyycucI4d7glhVf0N6BRQ3XGs2L6uC5aqiU1RZc95cL-cas.example.org', 'allowForget' -> false, 'username' -> 'wellington.costa']]]]]]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.976 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@50aaa4c8]) and a value of type [br.com.mv.sso.authentication.api.common.ClientInfoTimeZone] (value [br.com.mv.sso.authentication.api.common.ClientInfoTimeZone@25358838]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.976 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@6e66b36c]) and a value of type [com.github.inspektr.common.web.ClientInfo] (value [com.github.inspektr.common.web.ClientInfo@11737321]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.976 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.976 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [org.springframework.core.NamedThreadLocal] (value [Locale context]) and a value of type [org.springframework.web.servlet.DispatcherServlet$1] (value [pt_BR]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.976 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.976 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.976 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:13.976 SEVERE [localhost-startStop-2] org.apache.catalina.loader.WebappClassLoaderBase.checkThreadLocalMapForLeaks The web application [mvautenticador-cas] created a ThreadLocal with key of type [java.lang.ThreadLocal] (value [java.lang.ThreadLocal@47a5444]) and a value of type [org.springframework.security.core.context.SecurityContextImpl] (value [org.springframework.security.core.context.SecurityContextImpl@ffffffff: Null authentication]) but failed to remove it when the web application was stopped. Threads are going to be renewed over time to try and avoid a probable memory leak.
+27-Jan-2026 10:05:14.014 INFO [Thread-21] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8501"]
+27-Jan-2026 10:05:14.015 INFO [Thread-21] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["ajp-nio-9501"]
+27-Jan-2026 10:05:19.016 WARNING [Thread-21] org.apache.tomcat.util.net.AbstractEndpoint.shutdownExecutor The executor associated with thread pool [ajp-nio-9501] has not fully shutdown. Some application threads may still be running.
+27-Jan-2026 10:05:19.017 INFO [Thread-21] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8501"]
+27-Jan-2026 10:05:19.019 INFO [Thread-21] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["ajp-nio-9501"]
+27-Jan-2026 10:07:30.551 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:07:31.298 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:07:31.362 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:07:31.366 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:07:31.627 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.5
+27-Jan-2026 10:07:31.660 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Aug 31 2016 19:51:16 UTC
+27-Jan-2026 10:07:31.660 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.5.0
+27-Jan-2026 10:07:31.660 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+27-Jan-2026 10:07:31.661 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            3.10.0-1160.119.1.el7.x86_64
+27-Jan-2026 10:07:31.661 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+27-Jan-2026 10:07:31.661 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /MV/linux/jdk1.8.0_112/jre
+27-Jan-2026 10:07:31.661 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_112-b15
+27-Jan-2026 10:07:31.662 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+27-Jan-2026 10:07:31.662 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /MV/servers/soulmv_sml/tomcat8501
+27-Jan-2026 10:07:31.662 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /MV/linux/apache-tomcat-8.5.5
+27-Jan-2026 10:07:31.663 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/MV/servers/soulmv_sml/tomcat8501/conf/logging.properties
+27-Jan-2026 10:07:31.663 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+27-Jan-2026 10:07:31.664 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dfile.encoding=Cp1252
+27-Jan-2026 10:07:31.664 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Duser.language=pt
+27-Jan-2026 10:07:31.664 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Duser.country=BR
+27-Jan-2026 10:07:31.664 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Duser.region=BR
+27-Jan-2026 10:07:31.665 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -XX:PermSize=512m
+27-Jan-2026 10:07:31.665 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -XX:MaxPermSize=512m
+27-Jan-2026 10:07:31.665 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Xms1g
+27-Jan-2026 10:07:31.665 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Xmx1g
+27-Jan-2026 10:07:31.665 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote
+27-Jan-2026 10:07:31.666 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote.local.only=false
+27-Jan-2026 10:07:31.666 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote.authenticate=false
+27-Jan-2026 10:07:31.666 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote.ssl=false
+27-Jan-2026 10:07:31.666 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcom.sun.management.jmxremote.port=3501
+27-Jan-2026 10:07:31.667 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.rmi.server.hostname=sml01html5.hospitaldaher.com.br
+27-Jan-2026 10:07:31.667 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -javaagent:/MV/apm/glowroot/8501/glowroot.jar
+27-Jan-2026 10:07:31.667 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+27-Jan-2026 10:07:31.667 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/MV/servers/soulmv_sml/tomcat8501
+27-Jan-2026 10:07:31.668 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/MV/linux/apache-tomcat-8.5.5
+27-Jan-2026 10:07:31.668 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/MV/servers/soulmv_sml/tomcat8501/temp
+27-Jan-2026 10:07:31.668 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:07:32.733 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:07:32.734 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8501"]
+27-Jan-2026 10:07:32.756 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+27-Jan-2026 10:07:32.850 SEVERE [main] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:07:32.850 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-9501"]
+27-Jan-2026 10:07:32.851 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+27-Jan-2026 10:07:32.926 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 3948 ms
+27-Jan-2026 10:07:33.085 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+27-Jan-2026 10:07:33.085 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.5
+27-Jan-2026 10:07:33.234 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying configuration descriptor /MV/servers/soulmv_sml/tomcat8501/conf/Catalina/localhost/mvautenticador-cas.xml
+27-Jan-2026 10:07:46.188 SEVERE [localhost-startStop-1] org.apache.catalina.startup.ContextConfig.processAnnotationsJar Unable to process Jar entry [module-info.class] from Jar [file:/MV/servers/soulmv_sml/tomcat8501/temp/0-mvautenticador-cas/WEB-INF/lib/gson-2.8.9.jar] for annotations
+ org.apache.tomcat.util.bcel.classfile.ClassFormatException: Invalid byte tag in constant pool: 19
+	at org.apache.tomcat.util.bcel.classfile.Constant.readConstant(Constant.java:97)
+	at org.apache.tomcat.util.bcel.classfile.ConstantPool.<init>(ConstantPool.java:54)
+	at org.apache.tomcat.util.bcel.classfile.ClassParser.readConstantPool(ClassParser.java:174)
+	at org.apache.tomcat.util.bcel.classfile.ClassParser.parse(ClassParser.java:83)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsStream(ContextConfig.java:2053)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsJar(ContextConfig.java:2000)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsUrl(ContextConfig.java:1970)
+	at org.apache.catalina.startup.ContextConfig.processAnnotations(ContextConfig.java:1923)
+	at org.apache.catalina.startup.ContextConfig.webConfig(ContextConfig.java:1163)
+	at org.apache.catalina.startup.ContextConfig.configureStart(ContextConfig.java:775)
+	at org.apache.catalina.startup.ContextConfig.lifecycleEvent(ContextConfig.java:299)
+	at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:94)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5087)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:150)
+	at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:724)
+	at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:700)
+	at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:734)
+	at org.apache.catalina.startup.HostConfig.deployDescriptor(HostConfig.java:596)
+	at org.apache.catalina.startup.HostConfig$DeployDescriptor.run(HostConfig.java:1805)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at java.lang.Thread.run(Thread.java:745)
+
+27-Jan-2026 10:07:55.663 SEVERE [localhost-startStop-1] org.apache.catalina.startup.ContextConfig.processAnnotationsJar Unable to process Jar entry [META-INF/versions/9/module-info.class] from Jar [file:/MV/servers/soulmv_sml/tomcat8501/temp/0-mvautenticador-cas/WEB-INF/lib/byte-buddy-1.10.22.jar] for annotations
+ org.apache.tomcat.util.bcel.classfile.ClassFormatException: Invalid byte tag in constant pool: 19
+	at org.apache.tomcat.util.bcel.classfile.Constant.readConstant(Constant.java:97)
+	at org.apache.tomcat.util.bcel.classfile.ConstantPool.<init>(ConstantPool.java:54)
+	at org.apache.tomcat.util.bcel.classfile.ClassParser.readConstantPool(ClassParser.java:174)
+	at org.apache.tomcat.util.bcel.classfile.ClassParser.parse(ClassParser.java:83)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsStream(ContextConfig.java:2053)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsJar(ContextConfig.java:2000)
+	at org.apache.catalina.startup.ContextConfig.processAnnotationsUrl(ContextConfig.java:1970)
+	at org.apache.catalina.startup.ContextConfig.processAnnotations(ContextConfig.java:1923)
+	at org.apache.catalina.startup.ContextConfig.webConfig(ContextConfig.java:1163)
+	at org.apache.catalina.startup.ContextConfig.configureStart(ContextConfig.java:775)
+	at org.apache.catalina.startup.ContextConfig.lifecycleEvent(ContextConfig.java:299)
+	at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:94)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5087)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:150)
+	at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:724)
+	at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:700)
+	at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:734)
+	at org.apache.catalina.startup.HostConfig.deployDescriptor(HostConfig.java:596)
+	at org.apache.catalina.startup.HostConfig$DeployDescriptor.run(HostConfig.java:1805)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at java.lang.Thread.run(Thread.java:745)
+
+27-Jan-2026 10:08:02.619 INFO [localhost-startStop-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+27-Jan-2026 10:09:02.820 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of configuration descriptor /MV/servers/soulmv_sml/tomcat8501/conf/Catalina/localhost/mvautenticador-cas.xml has finished in 89,585 ms
+27-Jan-2026 10:09:02.839 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/ROOT
+27-Jan-2026 10:09:06.283 INFO [localhost-startStop-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+27-Jan-2026 10:09:06.320 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/ROOT has finished in 3,481 ms
+27-Jan-2026 10:09:06.321 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/manager
+27-Jan-2026 10:09:10.337 INFO [localhost-startStop-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+27-Jan-2026 10:09:10.527 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/manager has finished in 4,206 ms
+27-Jan-2026 10:09:10.527 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/host-manager
+27-Jan-2026 10:09:14.224 INFO [localhost-startStop-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+27-Jan-2026 10:09:14.232 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory /MV/servers/soulmv_sml/tomcat8501/webapps/host-manager has finished in 3,700 ms
+27-Jan-2026 10:09:14.341 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [http-nio-8501]
+27-Jan-2026 10:09:14.494 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [ajp-nio-9501]
+27-Jan-2026 10:09:14.611 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 101684 ms
+27-Jan-2026 10:09:14.903 SEVERE [ajp-nio-9501-exec-1] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:14:29.864 SEVERE [ajp-nio-9501-exec-4] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6
+27-Jan-2026 10:14:29.864 SEVERE [ajp-nio-9501-exec-5] org.apache.catalina.core.AprLifecycleListener.init An incompatible version 1.1.33 of the APR based Apache Tomcat Native library is installed, while Tomcat requires version 1.2.6

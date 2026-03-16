@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Licensed to Jasig under one or more contributor license agreements.
+	See the NOTICE file distributed with this work for additional information
+	regarding copyright ownership. Jasig licenses this file to you under the
+	Apache License, Version 2.0 (the "License"); you may not use this file except
+	in compliance with the License. You may obtain a copy of the License at the
+	following location: http://www.apache.org/licenses/LICENSE-2.0 Unless required
+	by applicable law or agreed to in writing, software distributed under the
+	License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS
+	OF ANY KIND, either express or implied. See the License for the specific
+	language governing permissions and limitations under the License. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:webflow="http://www.springframework.org/schema/webflow-config"
+       xmlns:p="http://www.springframework.org/schema/p" xmlns:c="http://www.springframework.org/schema/c"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd
+       http://www.springframework.org/schema/webflow-config http://www.springframework.org/schema/webflow-config/spring-webflow-config-2.3.xsd">
+
+    <import resource="spring-configuration/propertyFileConfigurer.xml"/>
+    <!--
+    <import resource="classpath*:/META-INF/spring/spring-context.xml" />
+     -->
+    <bean id="httpRequestHandlerAdapter" class="org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter"/>
+
+    <bean id="webjarsResourceController"
+          class="org.springframework.web.servlet.resource.ResourceHttpRequestHandler">
+        <property name="locations">
+            <list>
+                <value>classpath:META-INF/resources/webjars/</value>
+            </list>
+        </property>
+    </bean>
+
+
+    <bean id="webJarsHandlerMapping"
+          class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+        <property name="mappings">
+            <value>/webjars/**=webjarsResourceController</value>
+        </property>
+        <property name="alwaysUseFullPath" value="true"></property>
+    </bean>
+
+    <!-- Theme Resolver -->
+    <bean id="themeResolver" class="org.jasig.cas.services.web.ServiceThemeResolver"
+          p:defaultThemeName="${cas.themeResolver.defaultThemeName}"
+          p:argumentExtractors-ref="argumentExtractors" p:servicesManager-ref="servicesManager">
+        <property name="mobileBrowsers">
+            <util:map>
+                <entry key=".*iPhone.*" value="iphone"/>
+                <entry key=".*Android.*" value="iphone"/>
+                <entry key=".*Safari.*Pre.*" value="iphone"/>
+                <entry key=".*Nokia.*AppleWebKit.*" value="iphone"/>
+            </util:map>
+        </property>
+    </bean>
+
+    <!-- View Resolver -->
+    <bean id="viewResolver"
+          class="org.springframework.web.servlet.view.ResourceBundleViewResolver"
+          p:order="0">
+        <property name="basenames">
+            <util:list>
+                <value>${cas.viewResolver.basename}</value>
+                <value>protocol_views</value>
+            </util:list>
+        </property>
+    </bean>
+
+    <!-- Locale Resolver -->
+    <bean id="localeResolver"
+          class="org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver"/>
+
+    <bean id="localeChangeInterceptor"
+          class="org.springframework.web.servlet.i18n.LocaleChangeInterceptor"/>
+
+    <bean id="urlBasedViewResolver"
+          class="org.springframework.web.servlet.view.UrlBasedViewResolver"
+          p:viewClass="org.springframework.web.servlet.view.InternalResourceView"
+          p:prefix="/WEB-INF/view/jsp/" p:suffix=".jsp" p:order="1"/>
+
+    <bean id="errorHandlerResolver" class="org.jasig.cas.web.FlowExecutionExceptionResolver"/>
+
+    <bean
+            class="org.springframework.web.servlet.mvc.SimpleControllerHandlerAdapter"/>
+
+    <bean id="handlerMappingC"
+          class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping"
+          p:alwaysUseFullPath="true">
+        <property name="mappings">
+            <util:properties>
+                <prop key="/serviceValidate">v3ServiceValidateController</prop>
+                <prop key="/proxyValidate">v3ProxyValidateController</prop>
+
+                <prop key="/p3/serviceValidate">v3ServiceValidateController</prop>
+                <prop key="/p3/proxyValidate">v3ProxyValidateController</prop>
+
+                <prop key="/validate">legacyValidateController</prop>
+                <prop key="/proxy">proxyController</prop>
+                <prop key="/authorizationFailure.html">passThroughController</prop>
+                <prop key="/status">healthCheckController</prop>
+                <prop key="/statistics">statisticsController</prop>
+                <prop key="/personid/fingerprint/verify/*">personidRequestVerifyController</prop>
+            </util:properties>
+        </property>
+        <!-- uncomment this to enable sending PageRequest events. <property name="interceptors">
+            <list> <ref bean="pageRequestHandlerInterceptorAdapter" /> </list> </property> -->
+    </bean>
+
+    <bean id="personidRequestVerifyController"
+          class="br.com.mv.sso.authentication.web.controller.PersonidRequestVerifyController">
+        <constructor-arg ref="personidService"/>
+    </bean>
+
+    <bean id="passThroughController"
+          class="org.springframework.web.servlet.mvc.UrlFilenameViewController"/>
+
+    <!-- forgot password webflow configuration -->
+    <bean id="forgotFlowHandlerMapping"
+          class="org.springframework.webflow.mvc.servlet.FlowHandlerMapping"
+          p:flowRegistry-ref="forgotFlowRegistry" p:order="2">
+        <property name="interceptors">
+            <ref local="localeChangeInterceptor"/>
+        </property>
+    </bean>
+
+    <bean id="forgotHandlerAdapter" class="org.jasig.cas.web.flow.SelectiveFlowHandlerAdapter"
+          p:supportedFlowId="forgot" p:flowExecutor-ref="forgotFlowExecutor"
+          p:flowUrlHandler-ref="forgotFlowUrlHandler"/>
+
+    <bean id="forgotFlowUrlHandler" class="org.jasig.cas.web.flow.CasDefaultFlowUrlHandler"/>
+
+    <webflow:flow-executor id="forgotFlowExecutor"
+                           flow-registry="forgotFlowRegistry">
+        <webflow:flow-execution-attributes>
+            <webflow:always-redirect-on-pause
+                    value="false"/>
+            <webflow:redirect-in-same-state value="false"/>
+        </webflow:flow-execution-attributes>
+        <webflow:flow-execution-listeners>
+            <webflow:listener ref="logFlowExecutionListenerAdapter"/>
+            <webflow:listener ref="terminateWebSessionListener"/>
+        </webflow:flow-execution-listeners>
+    </webflow:flow-executor>
+
+    <webflow:flow-registry id="forgotFlowRegistry"
+                           flow-builder-services="builder">
+        <webflow:flow-location path="/WEB-INF/forgot-webflow.xml"
+                               id="forgot"/>
+    </webflow:flow-registry>
+
+    <bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl"/>
+
+    <bean id="simpleMailMessage" class="org.springframework.mail.SimpleMailMessage"/>
+
+    <bean id="mailer" class="br.com.mv.sso.authentication.api.mail.Mailer">
+        <constructor-arg index="0" ref="simpleMailMessage"/>
+        <constructor-arg index="1" ref="mailSender"/>
+    </bean>
+
+    <bean id="forgotPasswordAction" class="br.com.mv.sso.authentication.web.flow.password.forgot.ForgotPasswordAction">
+        <constructor-arg index="0" ref="SGUUserAccountDao"/>
+        <constructor-arg index="1" ref="mailer"/>
+        <constructor-arg index="2" ref="resetTokenRegistry"/>
+        <constructor-arg index="3" ref="passwordService"/>
+        <constructor-arg index="4" ref="jdbcAuditTrailManager"/>
+        <constructor-arg index="5" ref="JdbcTemplate"/>
+        <constructor-arg index="6" ref="messageSource"/>
+    </bean>
+
+    <!--<bean id="redisResetTokenRegistry" class="br.com.mv.sso.authentication.api.password.RedisResetTokenRegistry">-->
+    <!--<constructor-arg index="0" ref="stringRedisTemplate"/>-->
+    <!--<constructor-arg index="1" ref="messageSource"/>-->
+    <!--<constructor-arg index="2" ref="JdbcTemplate"/>-->
+    <!--</bean>-->
+
+    <!-- login webflow configuration -->
+    <bean id="loginFlowHandlerMapping"
+          class="org.springframework.webflow.mvc.servlet.FlowHandlerMapping"
+          p:flowRegistry-ref="loginFlowRegistry" p:order="2">
+        <property name="interceptors">
+            <ref local="localeChangeInterceptor"/>
+        </property>
+    </bean>
+
+    <bean id="loginHandlerAdapter" class="org.jasig.cas.web.flow.SelectiveFlowHandlerAdapter"
+          p:supportedFlowId="login" p:flowExecutor-ref="loginFlowExecutor"
+          p:flowUrlHandler-ref="loginFlowUrlHandler"/>
+
+    <bean id="loginFlowUrlHandler" class="org.jasig.cas.web.flow.CasDefaultFlowUrlHandler"/>
+
+    <webflow:flow-executor id="loginFlowExecutor"
+                           flow-registry="loginFlowRegistry">
+        <webflow:flow-execution-attributes>
+            <webflow:always-redirect-on-pause
+                    value="false"/>
+            <webflow:redirect-in-same-state value="false"/>
+        </webflow:flow-execution-attributes>
+        <webflow:flow-execution-listeners>
+            <webflow:listener ref="logFlowExecutionListenerAdapter"/>
+            <webflow:listener ref="terminateWebSessionListener"/>
+        </webflow:flow-execution-listeners>
+    </webflow:flow-executor>
+
+    <webflow:flow-registry id="loginFlowRegistry"
+                           flow-builder-services="builder">
+        <webflow:flow-location path="/WEB-INF/login-webflow.xml"
+                               id="login"/>
+        <webflow:flow-location path="/WEB-INF/password-webflow.xml"
+                               id="password"/>
+    </webflow:flow-registry>
+
+    <!-- credential manager webflow configuration -->
+    <bean id="credentialManagerFlowHandlerMapping"
+          class="org.springframework.webflow.mvc.servlet.FlowHandlerMapping">
+        <property name="order" value="5"/>
+        <property name="flowRegistry" ref="credentialManagerFlowRegistry"/>
+        <property name="interceptors">
+            <ref local="localeChangeInterceptor"/>
+        </property>
+    </bean>
+    <webflow:flow-registry id="credentialManagerFlowRegistry"
+                           flow-builder-services="builder">
+        <webflow:flow-location path="/WEB-INF/credentials-webflow.xml"
+                               id="credentials"/>
+        <webflow:flow-location path="/WEB-INF/password-webflow.xml"
+                               id="password-changer"/>
+    </webflow:flow-registry>
+    <webflow:flow-executor id="credentialManagerFlowExecutor"
+                           flow-registry="credentialManagerFlowRegistry">
+        <webflow:flow-execution-attributes>
+            <webflow:always-redirect-on-pause
+                    value="false"/>
+            <webflow:redirect-in-same-state value="false"/>
+        </webflow:flow-execution-attributes>
+        <webflow:flow-execution-listeners>
+            <webflow:listener ref="terminateWebSessionListener"/>
+            <webflow:listener ref="logFlowExecutionListenerAdapter"/>
+
+        </webflow:flow-execution-listeners>
+    </webflow:flow-executor>
+    <bean id="credentialManagerHandlerAdapter" class="org.jasig.cas.web.flow.SelectiveFlowHandlerAdapter"
+          p:supportedFlowId="credentials" p:flowExecutor-ref="credentialManagerFlowExecutor"
+          p:flowUrlHandler-ref="credentialManagerFlowUrlHandler"/>
+
+    <bean id="credentialManagerFlowUrlHandler" class="org.jasig.cas.web.flow.CasDefaultFlowUrlHandler"/>
+
+    <!-- product webflow configuration -->
+    <bean id="productFlowHandlerMapping"
+          class="org.springframework.webflow.mvc.servlet.FlowHandlerMapping"
+          p:flowRegistry-ref="productFlowRegistry" p:order="4">
+        <property name="interceptors">
+            <ref local="localeChangeInterceptor"/>
+        </property>
+    </bean>
+    <webflow:flow-registry id="productFlowRegistry"
+                           flow-builder-services="builder">
+        <webflow:flow-location path="/WEB-INF/product-webflow.xml"
+                               id="product"/>
+    </webflow:flow-registry>
+    <webflow:flow-executor id="productFlowExecutor"
+                           flow-registry="productFlowRegistry">
+        <webflow:flow-execution-attributes>
+            <webflow:always-redirect-on-pause
+                    value="false"/>
+            <webflow:redirect-in-same-state value="false"/>
+        </webflow:flow-execution-attributes>
+        <webflow:flow-execution-listeners>
+            <webflow:listener ref="terminateWebSessionListener"/>
+        </webflow:flow-execution-listeners>
+    </webflow:flow-executor>
+    <bean id="productHandlerAdapter" class="org.jasig.cas.web.flow.SelectiveFlowHandlerAdapter"
+          p:supportedFlowId="product" p:flowExecutor-ref="productFlowExecutor"
+          p:flowUrlHandler-ref="productFlowUrlHandler"/>
+
+    <bean id="productFlowUrlHandler" class="org.jasig.cas.web.flow.CasDefaultFlowUrlHandler"
+          p:flowExecutionKeyParameter="RelayState"/>
+
+    <!-- logout webflow configuration -->
+    <bean id="logoutFlowHandlerMapping"
+          class="org.springframework.webflow.mvc.servlet.FlowHandlerMapping"
+          p:flowRegistry-ref="logoutFlowRegistry" p:order="3">
+        <property name="interceptors">
+            <ref local="localeChangeInterceptor"/>
+        </property>
+    </bean>
+
+    <bean id="logoutHandlerAdapter" class="org.jasig.cas.web.flow.SelectiveFlowHandlerAdapter"
+          p:supportedFlowId="logout" p:flowExecutor-ref="logoutFlowExecutor"
+          p:flowUrlHandler-ref="logoutFlowUrlHandler"/>
+
+    <bean id="logoutFlowUrlHandler" class="org.jasig.cas.web.flow.CasDefaultFlowUrlHandler"
+          p:flowExecutionKeyParameter="RelayState"/>
+
+    <webflow:flow-executor id="logoutFlowExecutor"
+                           flow-registry="logoutFlowRegistry">
+        <webflow:flow-execution-attributes>
+            <webflow:always-redirect-on-pause
+                    value="false"/>
+            <webflow:redirect-in-same-state value="false"/>
+        </webflow:flow-execution-attributes>
+        <webflow:flow-execution-listeners>
+            <webflow:listener ref="terminateWebSessionListener"/>
+        </webflow:flow-execution-listeners>
+    </webflow:flow-executor>
+
+    <webflow:flow-registry id="logoutFlowRegistry"
+                           flow-builder-services="builder">
+        <webflow:flow-location path="/WEB-INF/logout-webflow.xml"
+                               id="logout"/>
+    </webflow:flow-registry>
+
+    <webflow:flow-builder-services id="builder"
+                                   view-factory-creator="viewFactoryCreator" expression-parser="expressionParser"/>
+
+    <bean id="logoutConversionService" class="org.jasig.cas.web.flow.LogoutConversionService"/>
+    <bean id="logFlowExecutionListenerAdapter"
+          class="br.com.mv.sso.authentication.web.execution.LogFlowExecutionListenerAdapter"/>
+    <bean id="terminateWebSessionListener" class="org.jasig.cas.web.flow.TerminateWebSessionListener">
+        <property name="timeToDieInSeconds" value="${terminateWebSession.timeToDieInSeconds:30}"></property>
+    </bean>
+
+    <bean id="expressionParser"
+          class="org.springframework.webflow.expression.spel.WebFlowSpringELExpressionParser"
+          c:conversionService-ref="logoutConversionService">
+        <constructor-arg>
+            <bean
+                    class="org.springframework.expression.spel.standard.SpelExpressionParser"/>
+        </constructor-arg>
+    </bean>
+
+    <bean id="viewFactoryCreator"
+          class="org.springframework.webflow.mvc.builder.MvcViewFactoryCreator">
+        <property name="viewResolvers">
+            <util:list>
+                <ref local="viewResolver"/>
+            </util:list>
+        </property>
+    </bean>
+
+    <!-- CAS 2 Protocol service/proxy validation -->
+    <bean id="abstractValidateController" class="org.jasig.cas.web.ServiceValidateController"
+          abstract="true" p:centralAuthenticationService-ref="centralAuthenticationService"
+          p:proxyHandler-ref="proxy20Handler" p:argumentExtractor-ref="casArgumentExtractor"/>
+
+    <bean id="proxyValidateController" parent="abstractValidateController"/>
+
+    <bean id="serviceValidateController" parent="abstractValidateController"
+          p:validationSpecificationClass="org.jasig.cas.validation.Cas20WithoutProxyingValidationSpecification"/>
+
+    <!-- CAS 3 Protocol service/proxy validation with attributes -->
+    <bean id="v3AbstractValidateController" parent="abstractValidateController"
+          abstract="true" p:successView="cas3ServiceSuccessView" p:failureView="cas3ServiceFailureView"/>
+
+    <bean id="v3ProxyValidateController" parent="v3AbstractValidateController"/>
+
+    <bean id="v3ServiceValidateController" parent="v3AbstractValidateController"
+          p:validationSpecificationClass="org.jasig.cas.validation.Cas20WithoutProxyingValidationSpecification"
+          p:successView="cas3ServiceSuccessView"/>
+
+    <!-- CAS 1 legacy validation -->
+    <bean id="legacyValidateController" parent="abstractValidateController"
+          p:proxyHandler-ref="proxy10Handler" p:successView="cas1ServiceSuccessView"
+          p:failureView="cas1ServiceFailureView"
+          p:validationSpecificationClass="org.jasig.cas.validation.Cas10ProtocolValidationSpecification"/>
+
+    <bean id="proxyController" class="org.jasig.cas.web.ProxyController"
+          p:centralAuthenticationService-ref="centralAuthenticationService"/>
+
+    <bean id="statisticsController" class="org.jasig.cas.web.StatisticsController"
+          p:casTicketSuffix="${host.name}" c:ticketRegistry-ref="ticketRegistry"/>
+
+    <bean id="onePassMVApi" class="br.com.mv.sso.authentication.pac4j.scribe.builder.api.OnePassMVApi"
+          c:onePassMVServerUrl="${onepassmv.server.url}"/>
+
+    <bean id="logoutAction" class="br.com.mv.sso.authentication.web.flow.LogoutAction">
+        <property name="servicesManager" ref="servicesManager"/>
+        <property name="followServiceRedirects" value="${cas.logout.followServiceRedirects:false}"/>
+        <property name="noCacheFollowServiceRedirects" value="true"/>
+        <property name="urlProxyServiceRedirect" value="${cas.logout.urlProxyServiceRedirect:}"/>
+
+        <property name="redirectSecureUri" value="${cas.redirect.secure}"/>
+        <property name="productRedirectSecure" value="${cas.product.redirect.secure}"/>
+        <property name="userAccountDao" ref="userAccountDao"/>
+        <property name="onePassMVApi" ref="onePassMVApi"/>
+    </bean>
+
+    <bean id="frontChannelLogoutAction" class="org.jasig.cas.web.flow.FrontChannelLogoutAction"
+          c:logoutManager-ref="logoutManager"/>
+
+    <bean id="healthCheckController" class="org.jasig.cas.web.HealthCheckController"
+          p:healthCheckMonitor-ref="healthCheckMonitor"/>
+
+    <bean id="initialFlowSetupAction" class="org.jasig.cas.web.flow.InitialFlowSetupAction"
+          p:argumentExtractors-ref="argumentExtractors"
+          p:warnCookieGenerator-ref="warnCookieGenerator"
+          p:ticketGrantingTicketCookieGenerator-ref="ticketGrantingTicketCookieGenerator"/>
+    <bean id="initialGenericSuccessAction"
+          class="br.com.mv.sso.authentication.web.flow.InitialGenericSuccessAction">
+        <property name="ticketRegistry" ref="ticketRegistry"/>
+        <property name="userAccountDao" ref="SGUUserAccountDao"/>
+        <property name="ticketGrantingTicketCookieGenerator" ref="ticketGrantingTicketCookieGenerator"/>
+        <property name="redirectProductPrincipal" value="${cas.product.principal.redirect:true}"/>
+    </bean>
+
+
+    <bean id="authenticationViaFormAction"
+          class="br.com.mv.sso.authentication.web.flow.AuthenticationViaFormAction"
+          p:centralAuthenticationService-ref="centralAuthenticationService"
+          p:userAccountDao-ref="SGUUserAccountDao"
+          p:warnCookieGenerator-ref="warnCookieGenerator" p:ticketRegistry-ref="ticketRegistry">
+        <constructor-arg index="0" ref="SGUAccountDetailHandler"/>
+    </bean>
+
+
+    <bean id="authenticationExceptionHandler" class="org.jasig.cas.web.flow.AuthenticationExceptionHandler">
+        <property name="errors">
+            <list>
+                <value>javax.security.auth.login.AccountLockedException</value>
+                <value>javax.security.auth.login.FailedLoginException</value>
+                <value>javax.security.auth.login.CredentialExpiredException</value>
+                <value>javax.security.auth.login.AccountNotFoundException</value>
+                <value>org.jasig.cas.authentication.AccountDisabledException</value>
+                <value>org.jasig.cas.authentication.AccountPasswordMustChangeException
+                </value>
+                <value>org.jasig.cas.authentication.InvalidLoginLocationException
+                </value>
+                <value>org.jasig.cas.authentication.InvalidLoginTimeException
+                </value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="throttleAction"
+          class="br.com.mv.sso.authentication.web.flow.ThrottledSubmissionAction"
+          c:auditTrailManager-ref="jdbcAuditTrailManager" c:jdbcTemplate-ref="JdbcTemplate"
+          c:transactionTemplate-ref="transactionTemplate"
+          c:authenticationExceptionHandler-ref="authenticationExceptionHandler"/>
+
+    <bean id="generateServiceTicketAction" class="org.jasig.cas.web.flow.GenerateServiceTicketAction"
+          p:centralAuthenticationService-ref="centralAuthenticationService"/>
+
+    <bean id="sendTicketGrantingTicketAction"
+          class="br.com.mv.sso.authentication.web.flow.SendTicketGrantingTicketAction"
+          p:centralAuthenticationService-ref="centralAuthenticationService"
+          p:ticketGrantingTicketCookieGenerator-ref="ticketGrantingTicketCookieGenerator"
+    />
+    <!-- p:ticketRegistry-ref="ticketRegistry" -->
+    <bean id="gatewayServicesManagementCheck" class="org.jasig.cas.web.flow.GatewayServicesManagementCheck"
+          c:servicesManager-ref="servicesManager"/>
+
+    <bean id="serviceAuthorizationCheck" class="org.jasig.cas.web.flow.ServiceAuthorizationCheck"
+          c:servicesManager-ref="servicesManager"/>
+
+    <bean id="loginTicketAction" class="br.com.mv.sso.authentication.web.flow.LoginTicketAction"
+          p:ticketIdGenerator-ref="loginTicketUniqueIdGenerator">
+
+    </bean>
+
+    <bean id="companyValidationAction" class="br.com.mv.sso.authentication.web.flow.CompanyValidationAction"/>
+
+    <bean id="messageInterpolator"
+          class="org.jasig.cas.util.SpringAwareMessageMessageInterpolator"/>
+
+    <bean id="credentialsValidator"
+          class="org.springframework.validation.beanvalidation.LocalValidatorFactoryBean"
+          p:messageInterpolator-ref="messageInterpolator"/>
+
+    <bean id="credentialValidator"
+          class="org.springframework.validation.beanvalidation.LocalValidatorFactoryBean"
+          p:messageInterpolator-ref="messageInterpolator"/>
+
+    <bean id="ticketGrantingTicketCheckAction" class="org.jasig.cas.web.flow.TicketGrantingTicketCheckAction"
+          c:registry-ref="ticketRegistry"/>
+
+    <bean id="terminateSessionAction" class="org.jasig.cas.web.flow.TerminateSessionAction"
+          c:cas-ref="centralAuthenticationService" c:tgtCookieGenerator-ref="ticketGrantingTicketCookieGenerator"
+          c:warnCookieGenerator-ref="warnCookieGenerator"/>
+
+    <bean id="defaultServiceAction" class="br.com.mv.sso.authentication.web.DefaultServiceAction">
+        <property name="defaultUrl" value="contextRelative:/product"/>
+        <property name="parameters">
+            <props></props>
+        </property>
+    </bean>
+
+    <bean id="initialFlowCredencialAction"
+          class="br.com.mv.sso.authentication.web.flow.password.InitialFlowCredencialAction">
+        <property name="ticketRegistry" ref="ticketRegistry"/>
+    </bean>
+
+
+    <bean id="licenseSetupAction"
+          class="br.com.mv.sso.authentication.web.flow.LicenseSetupAction">
+        <property name="licenseService" ref="licenseService"/>
+    </bean>
+    <bean id="ensuresIntegrityPasswordAction"
+          class="br.com.mv.sso.authentication.web.flow.EnsuresIntegrityPasswordAction">
+        <property name="passwordService" ref="passwordService"></property>
+    </bean>
+    <!-- Delegate Authentication -->
+    <bean id="clientAction" class="br.com.mv.sso.authentication.pac4j.web.flow.ClientAction">
+        <constructor-arg index="0" ref="centralAuthenticationService"/>
+        <constructor-arg index="1" ref="clients"/>
+        <constructor-arg index="2" ref="ticketRegistry"/>
+    </bean>
+    <!--<bean id="validateResetTokenAction" class="br.com.mv.sso.authentication.pac4j.web.flow.ValidateResetTokenAction">-->
+    <!--<constructor-arg index="0" ref="stringRedisTemplate"/>-->
+    <!--</bean>-->
+    <!-- Delegate Authentication -->
+    <bean id="onceOnlyPrincipalTicketRegistryAction"
+          class="br.com.mv.sso.authentication.web.flow.OnceOnlyPrincipalTicketRegistryAction">
+        <property name="onlyPrincipal" value="${cas.only.one.principal:false}"/>
+        <property name="centralAuthenticationService" ref="centralAuthenticationService"/>
+        <property name="onceOnlyPrincipalTicketRegistry" ref="onceOnlyPrincipalTicketRegistry"/>
+        <property name="ticketRegistry" ref="ticketRegistry"/>
+    </bean>
+</beans>

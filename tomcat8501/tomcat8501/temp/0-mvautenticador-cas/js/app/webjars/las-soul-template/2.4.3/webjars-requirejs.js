@@ -1,0 +1,1 @@
+requirejs.config({"paths":{"las-soul-template":webjars.path("las-soul-template","bundle")}});

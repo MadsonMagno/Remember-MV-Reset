@@ -1,0 +1,26 @@
+image: jimador/docker-jdk-8-maven-node
+
+stages:
+ - build
+
+build-master:
+  stage: build
+  only:
+    - master
+  before_script:
+    - mkdir ~/.m2
+    - curl -L https://git.mv.com.br/devops/maven-settings/raw/master/settings.xml > ~/.m2/settings.xml
+    - export NPM_AUTH_TOKEN=$(echo -n $NEXUS_USER:$NEXUS_PASS | base64)
+    - export NPM_EMAIL=gitlab@mv.com.br
+    - echo _auth = $NPM_AUTH_TOKEN > ~/.npmrc
+    - echo email = $NPM_EMAIL >> ~/.npmrc
+    - echo registry = http://teseu.mvrec.local:8082/repository/npm-all/ >> ~/.npmrc 
+    - npm i
+  script:
+    - npm run publish:prod
+  after_script:
+    - cat /root/.npm/_logs/*
+  artifacts:
+    paths:
+      - /root/.npm/_logs/
+    when: on_failure
